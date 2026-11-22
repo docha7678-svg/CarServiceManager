@@ -43,6 +43,6 @@ public class Customer {
     }
     @Override
     public String toString(){
-        return "Name: " + firstName + ", Surname: " + lastName + "Phone number: " + phone;
+        return "Name: " + firstName + ", Surname: " + lastName + " Phone number: " + phone;
     }
 }
