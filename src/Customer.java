@@ -1,11 +1,11 @@
 public class Customer {
-    private int id;
+    private final int id;
     private String firstName;
     private String lastName;
     private String phone;
     private String email;
 
-    public Customer(final int id, String firstName, String lastName, String phone, String email){
+    public Customer( int id, String firstName, String lastName, String phone, String email){
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;

@@ -1,12 +1,12 @@
 public class Car {
-    private static String vin;
+    private final String vin;
     private String brand;
     private String model;
     private int year;
     private String licensePlate;
     private Customer owner;
 
-    public Car(final String vin, String brand, String model, int year, String licensePlate,Customer owner ){
+    public Car(String vin, String brand, String model, int year, String licensePlate,Customer owner ){
         this.vin = vin;
         this.brand = brand;
         this.model = model;

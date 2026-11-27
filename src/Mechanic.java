@@ -1,11 +1,11 @@
 public class Mechanic {
-    private int id;
+    private final int id;
     private String firstName;
     private String lastName;
     private String specialization;
     private int experience;
 
-    public Mechanic(final int id, String firstName, String lastName, String specialization, int experience ){
+    public Mechanic( int id, String firstName, String lastName, String specialization, int experience ){
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
