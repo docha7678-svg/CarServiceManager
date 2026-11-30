@@ -7,21 +7,25 @@ public class Repair {
     private final int id;
     private Car car;
     private Mechanic mechanic;
-    private String descriptiuon;
+    private String description;
     private double laborCost;
-    ArrayList<Part> parts = new ArrayList<>();
+    private ArrayList<Part> parts = new ArrayList<>();
     RepairStatus status;
     LocalDate repairDate;
     Scanner scan  = new Scanner(System.in);
 
     public Repair(int id, Car car, Mechanic mechanic, String descriptiuon, double laborCost, RepairStatus status, LocalDate repairDate){
+        if (laborCost < 0){
+            throw new IllegalArgumentException("The cost cannot be negative.");
+        }
         this.id = id;
         this.car = car;
         this.mechanic = mechanic;
-        this.descriptiuon = descriptiuon;
+        this.description = descriptiuon;
         this.laborCost = laborCost;
         this.status = status;
         this.repairDate = repairDate;
+        this.status = RepairStatus.CREATED;
     }
 
     public void addPart(Part part){
@@ -45,6 +49,30 @@ public class Repair {
         } catch (NumberFormatException e){
             System.out.println("Id must be a whole number.");
         }
+    }
+
+    public double getPartCost(){
+        double total =0;
+        for (Part part : parts){
+            total +=part.getTotalPrice();
+        }
+        return total;
+    }
+
+    public double getTotalCost(){
+        return getPartCost() + laborCost;
+    }
+
+    public void changeStatus(RepairStatus status){
+        if (status == null){
+            throw new IllegalArgumentException("Status cannot be null.");
+        }
+        this.status = status;
+    }
+
+    @Override
+    public String toString(){
+        return "========== Repair #" + id + " ==========\n" + "Car: " + car.getBrand() + " " + car.getModel() + "\n" + "Mechanic: " + mechanic.getFullName() + "\n" + "Description: " + description + "\n" + "Repair date: " + repairDate + "\n" + "Status: " + status + "\n" + "Number of parts in list: " + parts.size() + "\n" + "Labor cost: " + laborCost + " PLN\n" + "Parts cost: " + getPartCost() + " PLN\n" + "Total cost: " + getTotalCost() + " PLN\n" + "================================";
     }
 }
 
