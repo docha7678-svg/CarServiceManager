@@ -1,5 +1,5 @@
  public enum RepairStatus{
-    CREATED,
+     CREATED,
      IN_PROGRESS,
      COMPLETED,
      CANCELLED

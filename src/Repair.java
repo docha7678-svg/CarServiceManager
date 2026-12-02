@@ -5,12 +5,12 @@ import java.util.Iterator;
 
 public class Repair {
     private final int id;
-    private Car car;
+    private final Car car;
     private Mechanic mechanic;
     private String description;
     private double laborCost;
     private ArrayList<Part> parts = new ArrayList<>();
-    RepairStatus status;
+    RepairStatus status = RepairStatus.CREATED;
     LocalDate repairDate;
     Scanner scan  = new Scanner(System.in);
 
@@ -18,14 +18,16 @@ public class Repair {
         if (laborCost < 0){
             throw new IllegalArgumentException("The cost cannot be negative.");
         }
+        if(car == null){
+            throw new IllegalArgumentException("The car cannot be null.");
+        }
         this.id = id;
         this.car = car;
         this.mechanic = mechanic;
         this.description = descriptiuon;
         this.laborCost = laborCost;
-        this.status = status;
         this.repairDate = repairDate;
-        this.status = RepairStatus.CREATED;
+        this.status = status;
     }
 
     public void addPart(Part part){

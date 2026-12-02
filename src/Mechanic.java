@@ -44,9 +44,9 @@ public class Mechanic {
         return experience;
     }
 
-    public void setExperience(int experience) throws IllegalAccessException {
+    public void setExperience(int experience) {
         if (experience < 0 ){
-            throw new IllegalAccessException("Work experience cannot be negative.");
+            throw new IllegalArgumentException("Work experience cannot be negative.");
         }
         this.experience = experience;
     }
