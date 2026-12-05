@@ -9,8 +9,8 @@ public class Part {
         this.id = id;
         this.name = name;
         this.arcleNumber = arcleNumbert;
-        this.price = price;
-        this.quantity= quantity;
+        setPrice(price);
+        setQuantity(quantity);
     }
 
     public int getId() {
@@ -51,17 +51,17 @@ public class Part {
     public double getTotalPrice(){
         return price*quantity;
     }
-    public int increaseQuantity(int amout){
+    public void increaseQuantity(int amout){
         if (amout < 0){
-            throw new IllegalArgumentException("No no no.");
+            throw new IllegalArgumentException("Amount must be greater than zero.");
         }
-        return quantity + amout;
+        quantity += amout;
     }
-    public int decreaseQuantity(int amout){
+    public void decreaseQuantity(int amout){
         if (quantity < amout){
             throw new IllegalArgumentException("There are not enough parts in stock for this action.");
         }
-        return  quantity - amout;
+         quantity -= amout;
     }
 
 }

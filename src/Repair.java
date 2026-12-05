@@ -10,11 +10,11 @@ public class Repair {
     private String description;
     private double laborCost;
     private ArrayList<Part> parts = new ArrayList<>();
-    RepairStatus status = RepairStatus.CREATED;
-    LocalDate repairDate;
+    private RepairStatus status = RepairStatus.CREATED;
+    private LocalDate repairDate = LocalDate.now();
     Scanner scan  = new Scanner(System.in);
 
-    public Repair(int id, Car car, Mechanic mechanic, String descriptiuon, double laborCost, RepairStatus status, LocalDate repairDate){
+    public Repair(int id, Car car, Mechanic mechanic, String descriptiuon, double laborCost){
         if (laborCost < 0){
             throw new IllegalArgumentException("The cost cannot be negative.");
         }
@@ -26,31 +26,26 @@ public class Repair {
         this.mechanic = mechanic;
         this.description = descriptiuon;
         this.laborCost = laborCost;
-        this.repairDate = repairDate;
-        this.status = status;
     }
 
     public void addPart(Part part){
+        if (part == null){
+            throw new IllegalArgumentException("Part cannot be null.");
+        }
         parts.add(part);
     }
 
     public void removePart(int partId){
-        System.out.println("Please, enter id of part: ");
-        try{
-            int idCheck = Integer.parseInt(scan.nextLine());
             Iterator<Part> it = parts.iterator();
             while (it.hasNext()){
                 Part part1 = it.next();
-                if(part1.getId() == idCheck){
+                if(part1.getId() ==partId){
                     it.remove();
                     System.out.println("Part removed.");
                     return;
                 }
             }
-            System.out.println("PART WHITH ID " + idCheck + " not found.");
-        } catch (NumberFormatException e){
-            System.out.println("Id must be a whole number.");
-        }
+            System.out.println("PART WHITH ID " + partId + " not found.");
     }
 
     public double getPartCost(){
@@ -70,6 +65,13 @@ public class Repair {
             throw new IllegalArgumentException("Status cannot be null.");
         }
         this.status = status;
+    }
+
+    public void changeTime(LocalDate repairDate){
+        if(repairDate.isBefore(LocalDate.now())){
+            throw new IllegalArgumentException("Repair date cannot be in the past.");
+        }
+        this.repairDate = repairDate;
     }
 
     @Override
